@@ -113,8 +113,11 @@ def main(argv):
     try:
         loaded = importlib.import_module(module)
         suite = unittest.defaultTestLoader.loadTestsFromModule(loaded)
-    except ModuleNotFoundError:
-        print(f"{module} does not exist yet.")
+    except ModuleNotFoundError as error:
+        if error.name == module:
+            print(f"{module} does not exist yet. Check that the file {module.replace('.', os.sep)}.py is in your folder.")
+        else:
+            print(f"{module} needs a module that is missing: {error}")
         return 2
     result = Collector()
     started = time.perf_counter()

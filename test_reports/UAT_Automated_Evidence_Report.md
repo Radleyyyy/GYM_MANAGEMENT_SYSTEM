@@ -1,6 +1,6 @@
 # Gym Management System - UAT Automated Evidence Report
 
-- **Date:** November 30, 2026 07:49 PM
+- **Date:** November 30, 2026 07:53 PM
 - **Environment:** Python 3.13.18 on Linux, SQLite (temporary test database)
 - **Scope:** Measurable acceptance criteria: performance, security, reliability, accuracy and interface checks.
 
@@ -8,7 +8,7 @@
 
 | Total tests | Passed | Failed | Errors | Pass rate | Time |
 |---|---|---|---|---|---|
-| 42 | 42 | 0 | 0 | 100% | 6.1 s |
+| 42 | 42 | 0 | 0 | 100% | 5.9 s |
 
 ## Results by area
 
@@ -98,25 +98,25 @@
 | Payment accuracy | Three part-payments 300.50 + 400.25 + 299.25 | balance 0.00, status paid | 1,000.00 total |
 | Reports | Revenue 600.75 over 3 payments; 3 visits averaging 60 min | matches independent totals | exact |
 | Performance | Record a payment | 4 ms | < 1000 ms |
-| Performance | Check a member in | 3 ms | < 1000 ms |
+| Performance | Check a member in | 5 ms | < 1000 ms |
 | Performance | Daily expiration job (300 memberships) | 3 ms | < 2000 ms |
-| Performance | GET / (bulk data) | 17 ms | < 2000 ms |
+| Performance | GET / (bulk data) | 18 ms | < 2000 ms |
 | Performance | GET /members/ (bulk data) | 19 ms | < 2000 ms |
-| Performance | GET /members/?q=Bulk1 (bulk data) | 5 ms | < 2000 ms |
-| Performance | GET /memberships/ (bulk data) | 29 ms | < 2000 ms |
-| Performance | GET /billing/ (bulk data) | 15 ms | < 2000 ms |
-| Performance | GET /payments/ (bulk data) | 13 ms | < 2000 ms |
+| Performance | GET /members/?q=Bulk1 (bulk data) | 6 ms | < 2000 ms |
+| Performance | GET /memberships/ (bulk data) | 30 ms | < 2000 ms |
+| Performance | GET /billing/ (bulk data) | 16 ms | < 2000 ms |
+| Performance | GET /payments/ (bulk data) | 12 ms | < 2000 ms |
 | Performance | GET /plans/ (bulk data) | 9 ms | < 2000 ms |
 | Performance | GET /courses/ (bulk data) | 5 ms | < 2000 ms |
-| Performance | GET /attendance/monitor (bulk data) | 9 ms | < 2000 ms |
+| Performance | GET /attendance/monitor (bulk data) | 7 ms | < 2000 ms |
 | Performance | GET /attendance/history/5 (bulk data) | 5 ms | < 2000 ms |
-| Performance | GET /expiration/ (bulk data) | 17 ms | < 2000 ms |
-| Performance | GET /notifications/ (bulk data) | 17 ms | < 2000 ms |
-| Performance | 100 requests to the member list | avg 17 ms, max 36 ms | max < 2000 ms |
-| Performance | Report: members (one year, 3,000 visits) | 6 ms | < 2000 ms |
-| Performance | Report: memberships (one year, 3,000 visits) | 9 ms | < 2000 ms |
-| Performance | Report: attendance (one year, 3,000 visits) | 19 ms | < 2000 ms |
-| Performance | Report: revenue (one year, 3,000 visits) | 22 ms | < 2000 ms |
+| Performance | GET /expiration/ (bulk data) | 16 ms | < 2000 ms |
+| Performance | GET /notifications/ (bulk data) | 16 ms | < 2000 ms |
+| Performance | 100 requests to the member list | avg 13 ms, max 23 ms | max < 2000 ms |
+| Performance | Report: members (one year, 3,000 visits) | 7 ms | < 2000 ms |
+| Performance | Report: memberships (one year, 3,000 visits) | 12 ms | < 2000 ms |
+| Performance | Report: attendance (one year, 3,000 visits) | 20 ms | < 2000 ms |
+| Performance | Report: revenue (one year, 3,000 visits) | 23 ms | < 2000 ms |
 | Reliability | 50 registrations in a row | 50 unique numbers | 50 |
 | Reliability | Two simultaneous full payments for one bill | 1 saved | exactly 1 |
 | Reliability | Two simultaneous check-ins for one member | 1 open visit | exactly 1 |
