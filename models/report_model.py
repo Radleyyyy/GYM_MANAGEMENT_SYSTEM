@@ -81,7 +81,7 @@ MEMBERSHIP_VIEWS = {
 }
 
 _MS_SELECT = """SELECT ms.membership_id, ms.start_date, ms.end_date, ms.membership_fee, ms.status,
-                       ms.is_renewal, date(ms.created_at) AS created_date,
+                       ms.is_renewal, date(ms.created_at, 'localtime') AS created_date,
                        m.member_number, m.first_name, m.last_name, p.plan_name
                 FROM memberships ms
                 JOIN members m ON m.member_id = ms.member_id
@@ -95,8 +95,8 @@ def _membership_condition(view, date_from, date_to, today):
         "active": (" WHERE ms.status = 'active'", []),
         "expired": (" WHERE ms.status = 'expired'", []),
         "expiring": (" WHERE ms.status = 'active' AND ms.end_date BETWEEN ? AND ?", [t, limit]),
-        "new": (" WHERE ms.is_renewal = 0 AND date(ms.created_at) BETWEEN ? AND ?", [date_from, date_to]),
-        "renewed": (" WHERE ms.is_renewal = 1 AND date(ms.created_at) BETWEEN ? AND ?", [date_from, date_to]),
+        "new": (" WHERE ms.is_renewal = 0 AND date(ms.created_at, 'localtime') BETWEEN ? AND ?", [date_from, date_to]),
+        "renewed": (" WHERE ms.is_renewal = 1 AND date(ms.created_at, 'localtime') BETWEEN ? AND ?", [date_from, date_to]),
         "cancelled": (" WHERE ms.status = 'cancelled'", []),
     }[view]
 

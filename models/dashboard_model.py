@@ -1,6 +1,6 @@
 from datetime import date, timedelta
 from database.db import get_db
-from models import report_model
+from models import report_model, attendance_model
 
 
 def _last_months(n, today):
@@ -21,6 +21,7 @@ def _series(conn, sql, months):
 
 
 def dashboard_data(today=None, months_back=6):
+    attendance_model.close_stale_visits()      # Lab 43 (B006): forgotten visits are not "inside now"
     today = today or date.today()
     t = today.isoformat()
     limit = (today + timedelta(days=30)).isoformat()
@@ -56,7 +57,7 @@ def dashboard_data(today=None, months_back=6):
                 "SELECT COUNT(*) FROM payments WHERE substr(payment_date, 1, 7) = ?", month),
             "renewals": one(
                 """SELECT COUNT(*) FROM memberships
-                   WHERE is_renewal = 1 AND substr(date(created_at), 1, 7) = ?""", month),
+                   WHERE is_renewal = 1 AND substr(date(created_at, 'localtime'), 1, 7) = ?""", month),
         }
 
         new_members = _series(conn, """SELECT substr(registration_date, 1, 7), COUNT(*) FROM members

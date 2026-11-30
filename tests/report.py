@@ -5,6 +5,7 @@ Run from the project folder:
     python -m tests.report integration   ->  test_reports/Integration_Testing_Report.md   (Lab 40)
     python -m tests.report e2e           ->  test_reports/End_to_End_Testing_Report.md    (Lab 41)
     python -m tests.report uat           ->  test_reports/UAT_Automated_Evidence_Report.md (Lab 42)
+    python -m tests.report bugs          ->  test_reports/Bug_Fix_Retest_Report.md        (Lab 43)
 """
 import importlib
 import inspect
@@ -29,6 +30,8 @@ SUITES = {
             "One complete gym transaction, step by step, through the real pages."),
     "uat": ("UAT Automated Evidence Report", "tests.test_uat", "UAT_Automated_Evidence_Report.md",
             "Measurable acceptance criteria: performance, security, reliability, accuracy and interface checks."),
+    "bugs": ("Bug Fix Retest Report", "tests.test_bugs", "Bug_Fix_Retest_Report.md",
+             "Every bug fixed in Lab 43 is retested, and the Bug Tracker pages are checked."),
 }
 
 

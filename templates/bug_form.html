@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Update Bug ' ~ bug.bug_code if editing else 'Report a Bug' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Update Bug ' ~ bug.bug_code if editing else 'Report a Bug' }}</h1>
+<form method="post" class="form-card">
+  <div class="grid">
+    <label>Module *
+      <select name="module" required>
+        <option value="">Select a module</option>
+        {% for m in modules %}<option value="{{ m }}" {% if form.module == m %}selected{% endif %}>{{ m }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Severity *
+      <select name="severity" required>
+        {% for s in severities %}<option value="{{ s }}" {% if form.severity == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+      </select>
+    </label>
+    <label class="full">1. Problem (what went wrong) *
+      <textarea name="problem" rows="2" maxlength="400" required>{{ form.problem }}</textarea>
+    </label>
+    <label class="full">2. Steps to reproduce
+      <textarea name="steps" rows="3" maxlength="1500">{{ form.steps }}</textarea>
+    </label>
+    <label class="full">3. Root cause
+      <textarea name="root_cause" rows="2" maxlength="1500">{{ form.root_cause }}</textarea>
+    </label>
+    <label class="full">4. Resolution (what was changed in the code)
+      <textarea name="resolution" rows="3" maxlength="1500">{{ form.resolution }}</textarea>
+    </label>
+    <label>5. Retest result
+      <select name="retest">
+        {% for r in retests %}<option value="{{ r }}" {% if form.retest == r %}selected{% endif %}>{{ r }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>6. Status
+      <select name="status">
+        {% for s in statuses %}<option value="{{ s }}" {% if form.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Found in
+      <input type="text" name="found_in" value="{{ form.found_in }}" maxlength="60" placeholder="e.g. Lab 43 bug hunt">
+    </label>
+    <label>Fixed in
+      <input type="text" name="fixed_in" value="{{ form.fixed_in }}" maxlength="60" placeholder="e.g. Lab 43">
+    </label>
+  </div>
+  <p class="muted">Resolved and Closed need a resolution and a Passed retest.</p>
+  <div class="actions">
+    <button type="submit" class="btn">{{ 'Save Changes' if editing else 'Save Bug' }}</button>
+    <a href="{{ url_for('bugs.list_bugs') }}" class="btn btn-light">Cancel</a>
+  </div>
+</form>
+{% endblock %}

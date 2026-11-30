@@ -4,7 +4,8 @@ from database.db import get_db
 
 
 STATUS_RULES = {
-    "pending": ["active", "cancelled"],
+    # Lab 43 (B005): a pending membership becomes active only through its first payment, never by hand
+    "pending": ["cancelled"],
     "active": ["suspended", "cancelled"],
     "suspended": ["active", "cancelled"],
     "expired": [],
@@ -92,6 +93,8 @@ def change_status(membership_id, new_status):
     if membership is None:
         return False, "Membership not found."
     current = membership["status"]
+    if current == "pending" and new_status == "active":
+        return False, "A pending membership becomes active after its first payment. Record the payment instead."
     if new_status not in STATUS_RULES.get(current, []):
         return False, f"Changing {current} to {new_status} is not allowed."
     if new_status == "active" and membership["end_date"] < date.today().isoformat():

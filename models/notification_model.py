@@ -34,16 +34,30 @@ def _message(ntype, days_left):
             "Please renew your membership to continue accessing the gym.")
 
 
+# Lab 43 (B007): a membership is "renewed" when the same member has another active or pending
+# membership that ends later. Renewed memberships must not send reminders or expired notices.
+_RENEWED = """EXISTS (SELECT 1 FROM memberships nx
+                       WHERE nx.member_id = memberships.member_id
+                         AND nx.membership_id != memberships.membership_id
+                         AND nx.status IN ('active','pending')
+                         AND nx.end_date > memberships.end_date)"""
+
+
 def generate_notifications(today=None):
     """Creates reminders for memberships that are 30/7/1 days from expiring, or expired.
-    Each membership gets each notification type only once. Returns how many were created."""
+    Each membership gets each notification type only once. Memberships the member already
+    renewed are skipped (and their unread reminders are marked read). Returns how many were created."""
     today = today or date.today()
     conn = get_db()
     created = 0
     try:
+        conn.execute(
+            f"""UPDATE notifications SET is_read = 1
+                WHERE is_read = 0 AND membership_id IN
+                      (SELECT membership_id FROM memberships WHERE {_RENEWED})""")
         rows = conn.execute(
-            """SELECT membership_id, member_id, end_date FROM memberships
-               WHERE status IN ('active','pending','expired')""").fetchall()
+            f"""SELECT membership_id, member_id, end_date FROM memberships
+                WHERE status IN ('active','pending','expired') AND NOT {_RENEWED}""").fetchall()
         for r in rows:
             days_left = (date.fromisoformat(r["end_date"]) - today).days
             ntype = _type_for(days_left)
@@ -61,7 +75,9 @@ def generate_notifications(today=None):
 
 
 def list_notifications(unread_only=False):
-    sql = """SELECT n.*, m.member_number, m.first_name, m.last_name
+    sql = """SELECT n.notification_id, n.member_id, n.membership_id, n.notification_type, n.message,
+                    n.is_read, datetime(n.created_at, 'localtime') AS created_at,
+                    m.member_number, m.first_name, m.last_name
              FROM notifications n JOIN members m ON m.member_id = n.member_id"""
     if unread_only:
         sql += " WHERE n.is_read = 0"

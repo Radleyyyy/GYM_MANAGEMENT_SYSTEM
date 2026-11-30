@@ -48,6 +48,9 @@
     {% if can('reports') %}
     <a href="{{ url_for('reports.index') }}">Reports</a>
     {% endif %}
+    {% if can('bugs') %}
+    <a href="{{ url_for('bugs.list_bugs') }}">Bug Tracker</a>
+    {% endif %}
     {% if g.user %}
     <div class="userbox">
       <strong>{{ g.user['full_name'] }}</strong><br>{{ g.user['role'] }}

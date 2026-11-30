@@ -1,5 +1,27 @@
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from database.db import get_db
+
+MAX_VISIT_HOURS = 12   # Lab 43 (B006): a visit still open after this long means the member forgot to check out
+
+
+def close_stale_visits(now=None):
+    """A visit left open for more than MAX_VISIT_HOURS is closed automatically: check-out = check-in
+    time and the duration stays empty (unknown), so averages are not distorted and the member can
+    check in again. Returns how many visits were closed."""
+    now = now or datetime.now()
+    cutoff = (now - timedelta(hours=MAX_VISIT_HOURS)).strftime("%Y-%m-%d %H:%M:%S")
+    conn = get_db()
+    try:
+        if conn.execute("SELECT 1 FROM attendance WHERE check_out_time IS NULL AND check_in_time < ? LIMIT 1",
+                        (cutoff,)).fetchone() is None:
+            return 0                      # nothing to close: no write, no lock
+        cur = conn.execute(
+            """UPDATE attendance SET check_out_time = check_in_time, duration_minutes = NULL
+               WHERE check_out_time IS NULL AND check_in_time < ?""", (cutoff,))
+        conn.commit()
+        return cur.rowcount
+    finally:
+        conn.close()
 
 
 def search_members(q):
@@ -41,6 +63,7 @@ def get_active_membership(member_id):
 
 def is_inside(member_id):
     """True if the member has an open visit (checked in, not yet checked out)."""
+    close_stale_visits()
     conn = get_db()
     row = conn.execute(
         "SELECT 1 FROM attendance WHERE member_id = ? AND check_out_time IS NULL", (member_id,)
@@ -148,6 +171,7 @@ def validate_checkin(member_id):
 # ===== Lab 15: check-out =====
 def list_open_visits(q=""):
     """Visits that are still open (members currently inside), optionally filtered."""
+    close_stale_visits()
     sql = """SELECT a.*, m.member_number, m.first_name, m.last_name, p.plan_name
              FROM attendance a
              JOIN members m ON m.member_id = a.member_id

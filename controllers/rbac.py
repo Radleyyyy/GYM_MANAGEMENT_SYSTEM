@@ -7,7 +7,7 @@ from flask import url_for
 
 ALL_MODULES = ("main", "members", "plans", "courses", "memberships", "renewals",
                "attendance", "billing", "payments", "expiration",
-               "notifications", "reports")
+               "notifications", "reports", "bugs")
 
 ROLE_ACCESS = {
     "Administrator": {m: "full" for m in ALL_MODULES},

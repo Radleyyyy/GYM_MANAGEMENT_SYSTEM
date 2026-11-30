@@ -161,3 +161,13 @@ a.flow-step:hover { border-color: #2563eb; }
 .error-card { text-align: center; }
 .error-code { font-size: 48px; font-weight: bold; color: #dc2626; }
 .error-card .actions { justify-content: center; }
+
+/* Lab 43: bug tracker */
+.badge-sev-low { background: #e5e7eb; color: #374151; }
+.badge-sev-medium { background: #fef3c7; color: #92400e; }
+.badge-sev-high { background: #ffedd5; color: #9a3412; }
+.badge-sev-critical { background: #fee2e2; color: #991b1b; }
+.badge-bug-open { background: #fee2e2; color: #991b1b; }
+.badge-bug-in-progress { background: #dbeafe; color: #1e40af; }
+.badge-bug-resolved { background: #dcfce7; color: #166534; }
+.badge-bug-closed { background: #e5e7eb; color: #374151; }

@@ -1,3 +1,4 @@
+from datetime import date
 from database.db import get_db
 
 
@@ -35,11 +36,12 @@ def create_member(f):
         cur = conn.execute(
             """INSERT INTO members
                (member_number, first_name, last_name, gender, date_of_birth,
-                contact_number, email, address, emergency_contact, course_id)
-               VALUES (?,?,?,?,?,?,?,?,?,?)""",
+                contact_number, email, address, emergency_contact, course_id, registration_date)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
             (number, f["first_name"], f["last_name"], f["gender"],
              f["date_of_birth"], f["contact_number"], f["email"],
-             f["address"], f["emergency_contact"], int(f["course_id"])),
+             f["address"], f["emergency_contact"], int(f["course_id"]),
+             date.today().isoformat()),   # Lab 43 (B008): local date, not SQLite's UTC date('now')
         )
         conn.commit()
         return cur.lastrowid

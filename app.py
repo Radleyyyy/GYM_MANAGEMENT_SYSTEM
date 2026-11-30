@@ -11,6 +11,7 @@ from controllers.payments import payments_bp
 from controllers.courses import courses_bp
 from controllers.expiration import expiration_bp
 from controllers.notifications import notifications_bp
+from controllers.bugs import bugs_bp
 from controllers.reports import reports_bp
 from controllers.auth import auth_bp, load_user_and_protect, inject_permissions, forbidden
 from controllers.errors import register_error_handlers
@@ -28,6 +29,10 @@ app.config.from_object(config)
 from models import user_model
 user_model.ensure_default_admin()
 user_model.ensure_demo_users()
+
+# Lab 43: the bug tracker table is created (and the known bugs added) on every start
+from models import bug_model
+bug_model.ensure_seed()
 
 # Lab 30: every request must pass the login check first
 app.before_request(load_user_and_protect)
@@ -52,6 +57,16 @@ def auto_update_expirations():
             # The daily update must never block the page the user asked for; try again next request
             app.logger.exception("Daily expiration update failed")
 
+
+
+@app.before_request
+def close_forgotten_visits():
+    # Lab 43 (B006): visits left open for more than 12 hours are closed before any page shows them
+    from models import attendance_model
+    try:
+        attendance_model.close_stale_visits()
+    except Exception:
+        app.logger.exception("Closing forgotten visits failed")      # never block the page the user asked for
 
 
 @app.before_request
@@ -90,6 +105,7 @@ app.register_blueprint(courses_bp)
 app.register_blueprint(expiration_bp)
 app.register_blueprint(notifications_bp)
 app.register_blueprint(reports_bp)
+app.register_blueprint(bugs_bp)
 
 if __name__ == "__main__":
     app.run(debug=True)

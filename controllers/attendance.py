@@ -122,6 +122,8 @@ def history(member_id):
             out_label = attendance_model.format_time(cout)
             if cout.date() != cin.date():
                 out_label += " (next day)"
+            if r["duration_minutes"] is None:
+                out_label = "Not recorded"      # Lab 43 (B006): closed automatically, member did not check out
         if r["duration_minutes"] is not None:
             total_minutes += r["duration_minutes"]
             completed += 1

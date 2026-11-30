@@ -263,9 +263,10 @@ class TestMembershipCreation(unittest.TestCase):
     def test_status_change_rules(self):
         """Only allowed status changes are accepted"""
         _, pending = add_membership(status="pending")
-        self.assertTrue(membership_model.change_status(pending, "active")[0])
-        self.assertTrue(membership_model.change_status(pending, "suspended")[0])
+        self.assertFalse(membership_model.change_status(pending, "active")[0])    # Lab 43 (B005): only a payment activates it
         self.assertFalse(membership_model.change_status(pending, "pending")[0])
+        _, active = add_membership(status="active")
+        self.assertTrue(membership_model.change_status(active, "suspended")[0])
         _, expired = add_membership(status="expired", start=TODAY - timedelta(days=60), end=TODAY - timedelta(days=30))
         self.assertFalse(membership_model.change_status(expired, "active")[0])
         self.assertFalse(membership_model.change_status(999999, "active")[0])
