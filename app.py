@@ -52,6 +52,31 @@ def auto_update_expirations():
             # The daily update must never block the page the user asked for; try again next request
             app.logger.exception("Daily expiration update failed")
 
+
+
+@app.before_request
+def block_cross_site_posts():
+    # Lab 42: simple CSRF defence - a POST must come from this same site (when the browser says where it came from)
+    from urllib.parse import urlparse
+    from flask import request, abort
+    if request.method in ("POST", "PUT", "PATCH", "DELETE"):
+        source = request.headers.get("Origin") or request.headers.get("Referer")
+        if source and urlparse(source).netloc != request.host:
+            abort(403)
+
+
+@app.after_request
+def add_security_headers(response):
+    # Lab 42: browser-side protections; private pages must not be kept in the browser cache
+    from flask import request
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "same-origin")
+    if request.endpoint != "static":
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
 app.register_blueprint(auth_bp)
 app.register_blueprint(main_bp)
 app.register_blueprint(members_bp)

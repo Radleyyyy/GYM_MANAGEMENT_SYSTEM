@@ -4,6 +4,7 @@ Run from the project folder:
     python -m tests.report unit          ->  test_reports/Unit_Testing_Report.md
     python -m tests.report integration   ->  test_reports/Integration_Testing_Report.md   (Lab 40)
     python -m tests.report e2e           ->  test_reports/End_to_End_Testing_Report.md    (Lab 41)
+    python -m tests.report uat           ->  test_reports/UAT_Automated_Evidence_Report.md (Lab 42)
 """
 import importlib
 import inspect
@@ -26,6 +27,8 @@ SUITES = {
                     "Each test checks that two modules work correctly together."),
     "e2e": ("End-to-End System Testing Report", "tests.test_e2e", "End_to_End_Testing_Report.md",
             "One complete gym transaction, step by step, through the real pages."),
+    "uat": ("UAT Automated Evidence Report", "tests.test_uat", "UAT_Automated_Evidence_Report.md",
+            "Measurable acceptance criteria: performance, security, reliability, accuracy and interface checks."),
 }
 
 
@@ -59,7 +62,7 @@ class Collector(unittest.TestResult):
         self._add(test, "ERROR", self._exc_info_to_string(err, test))
 
 
-def build_report(title, intro, rows, seconds):
+def build_report(title, intro, rows, seconds, evidence=()):
     total = len(rows)
     passed = sum(r[3] == "PASS" for r in rows)
     failed = sum(r[3] == "FAIL" for r in rows)
@@ -85,6 +88,10 @@ def build_report(title, intro, rows, seconds):
         for number, (_, name, description, outcome, *_rest) in enumerate(items, 1):
             lines.append(f"| {number} | `{name}` | {description} | {outcome} |")
         lines.append("")
+    if evidence:
+        lines += ["## Measurements", "", "| Criterion | What was measured | Result | Target |", "|---|---|---|---|"]
+        lines += [f"| {c} | {m} | {r} | {t} |" for c, m, r, t in evidence]
+        lines.append("")
     problems = [r for r in rows if r[3] != "PASS"]
     lines += ["## Problems found", ""]
     if not problems:
@@ -104,7 +111,8 @@ def main(argv):
         return 2
     title, module, filename, intro = SUITES[key]
     try:
-        suite = unittest.defaultTestLoader.loadTestsFromModule(importlib.import_module(module))
+        loaded = importlib.import_module(module)
+        suite = unittest.defaultTestLoader.loadTestsFromModule(loaded)
     except ModuleNotFoundError:
         print(f"{module} does not exist yet.")
         return 2
@@ -116,7 +124,7 @@ def main(argv):
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, filename)
     with open(path, "w", encoding="utf-8") as f:
-        f.write(build_report(title, intro, result.rows, seconds))
+        f.write(build_report(title, intro, result.rows, seconds, getattr(loaded, "EVIDENCE", ())))
     passed = sum(r[3] == "PASS" for r in result.rows)
     print(f"{title}: {passed}/{len(result.rows)} passed. Saved to {os.path.relpath(path, ROOT)}")
     return 0 if passed == len(result.rows) else 1
