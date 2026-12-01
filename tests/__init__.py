@@ -11,6 +11,7 @@ import config
 _tmp = tempfile.mkdtemp()
 config.DATABASE = os.path.join(_tmp, "test_gym.db")
 config.LOG_DIR = os.path.join(_tmp, "logs")
+config.BACKUP_DIR = os.path.join(_tmp, "backups")
 
 
 def quiet(app):

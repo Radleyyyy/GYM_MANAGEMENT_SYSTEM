@@ -48,6 +48,9 @@
     {% if can('reports') %}
     <a href="{{ url_for('reports.index') }}">Reports</a>
     {% endif %}
+    {% if can('backup') %}
+    <a href="{{ url_for('backup.index') }}">Backup &amp; Recovery</a>
+    {% endif %}
     {% if can('bugs') %}
     <a href="{{ url_for('bugs.list_bugs') }}">Bug Tracker</a>
     {% endif %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Restore Backup{% endblock %}
+{% block content %}
+<h1>Restore Backup</h1>
+<div class="form-card">
+  <p>Restore <strong>{{ name }}</strong>. This replaces <strong>all</strong> current data with the data in the backup.
+     The current database is saved first as a "before restore" backup, so you can undo this.</p>
+  <table class="data-table">
+    <thead><tr><th></th><th>Members</th><th>Memberships</th><th>Payments</th><th>Attendance</th><th>Expiration</th></tr></thead>
+    <tbody>
+      <tr><td>Now</td>{% for t in current %}<td>{{ current[t] }}</td>{% endfor %}</tr>
+      <tr><td>After restore</td>{% for t in check.counts %}<td>{{ check.counts[t] if check.counts[t] is not none else '-' }}</td>{% endfor %}</tr>
+    </tbody>
+  </table>
+  {% if check.ok %}
+  <form method="post">
+    <label>Type <strong>{{ word }}</strong> to confirm
+      <input type="text" name="confirm" autocomplete="off" required>
+    </label>
+    <div class="actions">
+      <button type="submit" class="btn btn-warn">Restore Database</button>
+      <a href="{{ url_for('backup.index') }}" class="btn btn-light">Cancel</a>
+    </div>
+  </form>
+  {% else %}
+  <p class="flash flash-error">This backup cannot be restored: {{ check.problems|join(' ') }}</p>
+  <a href="{{ url_for('backup.index') }}" class="btn btn-light">Back</a>
+  {% endif %}
+</div>
+{% endblock %}

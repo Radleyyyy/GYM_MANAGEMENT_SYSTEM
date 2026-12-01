@@ -12,6 +12,7 @@ from controllers.courses import courses_bp
 from controllers.expiration import expiration_bp
 from controllers.notifications import notifications_bp
 from controllers.bugs import bugs_bp
+from controllers.backup import backup_bp
 from controllers.reports import reports_bp
 from controllers.auth import auth_bp, load_user_and_protect, inject_permissions, forbidden
 from controllers.errors import register_error_handlers
@@ -106,6 +107,7 @@ app.register_blueprint(expiration_bp)
 app.register_blueprint(notifications_bp)
 app.register_blueprint(reports_bp)
 app.register_blueprint(bugs_bp)
+app.register_blueprint(backup_bp)
 
 if __name__ == "__main__":
     app.run(debug=True)

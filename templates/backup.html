@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Backup &amp; Recovery{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Backup &amp; Recovery</h1>
+  <form method="post" action="{{ url_for('backup.create') }}">
+    <button type="submit" class="btn">Create Backup Now</button>
+  </form>
+</div>
+
+<p class="muted">Now in the database:
+  {% for t, n in current.items() %}{{ n }} {{ t|replace('_', ' ') }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+
+<table class="data-table">
+  <thead>
+    <tr><th>File</th><th>Type</th><th>Created</th><th>Size</th><th>Members</th><th>Memberships</th><th>Payments</th><th>Attendance</th><th>Expiration</th><th>Check</th><th>Action</th></tr>
+  </thead>
+  <tbody>
+    {% for b in backups %}
+    <tr>
+      <td>{{ b.name }}</td>
+      <td>{{ b.kind }}</td>
+      <td>{{ b.created.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+      <td>{{ b.size_kb }} KB</td>
+      {% for t in ['members', 'memberships', 'payments', 'attendance', 'expiration_records'] %}
+      <td>{{ b.counts[t] if b.counts[t] is not none else '-' }}</td>
+      {% endfor %}
+      <td>{% if b.ok %}<span class="badge badge-active">Valid</span>{% else %}<span class="badge badge-bug-open" title="{{ b.problems|join(' ') }}">Damaged</span>{% endif %}</td>
+      <td>
+        <a href="{{ url_for('backup.download', name=b.name) }}" class="btn btn-sm btn-light">Download</a>
+        {% if b.ok %}<a href="{{ url_for('backup.restore', name=b.name) }}" class="btn btn-sm btn-warn">Restore</a>{% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="11" class="muted">No backups yet. Click Create Backup Now.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p class="muted">Backups are saved in the <strong>backups</strong> folder of the project. Download a copy and keep it somewhere else too (another drive or cloud storage).</p>
+
+<h2>Recovery Drill</h2>
+<p class="muted">Runs the whole procedure on a temporary copy of the database: add sample data, back up, delete everything, restore, verify. Your real data is not changed.</p>
+<form method="post" action="{{ url_for('backup.drill') }}">
+  <button type="submit" class="btn">Run Recovery Drill</button>
+</form>
+
+{% if drill %}
+<p><strong>{% if drill.ok %}Recovery drill passed: all 12 activities succeeded.{% else %}Recovery drill FAILED. See the steps marked FAIL.{% endif %}</strong>
+  <span class="muted">({{ '%.2f'|format(drill.seconds) }} seconds)</span></p>
+<table class="data-table">
+  <thead><tr><th>Step</th><th>Activity</th><th>Result</th><th>Detail</th></tr></thead>
+  <tbody>
+    {% for s in drill.steps %}
+    <tr>
+      <td>{{ s.n }}</td>
+      <td>{{ s.activity }}</td>
+      <td><span class="badge {{ 'badge-active' if s.ok else 'badge-bug-open' }}">{{ 'PASS' if s.ok else 'FAIL' }}</span></td>
+      <td>{{ s.detail }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p class="muted">Step numbers follow the lab sheet. The backup (step 1) is taken after the sample data exists, because a backup of an empty database has nothing to recover.</p>
+{% endif %}
+{% endblock %}
