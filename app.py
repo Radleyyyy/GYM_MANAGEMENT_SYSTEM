@@ -8,7 +8,6 @@ from controllers.renewals import renewals_bp
 from controllers.attendance import attendance_bp
 from controllers.billing import billing_bp
 from controllers.payments import payments_bp
-from controllers.courses import courses_bp
 from controllers.expiration import expiration_bp
 from controllers.notifications import notifications_bp
 from controllers.bugs import bugs_bp
@@ -109,7 +108,6 @@ app.register_blueprint(renewals_bp)
 app.register_blueprint(attendance_bp)
 app.register_blueprint(billing_bp)
 app.register_blueprint(payments_bp)
-app.register_blueprint(courses_bp)
 app.register_blueprint(expiration_bp)
 app.register_blueprint(notifications_bp)
 app.register_blueprint(reports_bp)

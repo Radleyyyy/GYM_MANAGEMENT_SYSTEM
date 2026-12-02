@@ -21,9 +21,6 @@
     {% if can('plans') %}
     <a href="{{ url_for('plans.list_plans') }}">Plans</a>
     {% endif %}
-    {% if can('courses') %}
-    <a href="{{ url_for('courses.list_courses') }}">Courses</a>
-    {% endif %}
     {% if can('memberships') %}
     <a href="{{ url_for('memberships.list_memberships') }}">Memberships</a>
     {% endif %}

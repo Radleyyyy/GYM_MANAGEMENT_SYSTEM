@@ -61,7 +61,7 @@ class Base(unittest.TestCase):
         data = {"first_name": "Val", "last_name": f"Tester{_n[0]}", "gender": "Male",
                 "date_of_birth": "1999-01-01", "contact_number": f"0977{_n[0]:07d}",
                 "email": f"val{_n[0]}@example.com", "address": "Test St",
-                "emergency_contact": "Mom 09170000000", "course_id": "1", "status": "active"}
+                "emergency_contact": "Mom 09170000000", "status": "active"}
         data.update(over)
         return data
 
@@ -131,7 +131,7 @@ class TestDuplicateMembers(Base):
     def test_required_and_format_checks(self):
         for field, bad in [("first_name", ""), ("email", "not-an-email"), ("contact_number", "abc"),
                            ("date_of_birth", "2999-01-01"), ("date_of_birth", "31-31-2000"),
-                           ("gender", "Robot"), ("course_id", "9999")]:
+                           ("gender", "Robot")]:
             r = self.admin.post("/members/register", data=self.new_member_data(**{field: bad}))
             self.assertEqual(r.status_code, 200, f"{field}={bad!r} should be rejected")
 

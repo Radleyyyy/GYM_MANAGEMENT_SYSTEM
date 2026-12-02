@@ -104,7 +104,7 @@ class TestErrorPages(Base):
 class TestMissingRecords(Base):
     URLS = [("GET", "/members/99999"), ("GET", "/members/99999/edit"), ("GET", "/members/success/99999"),
             ("POST", "/members/99999/status"), ("GET", "/plans/99999"), ("GET", "/plans/99999/edit"),
-            ("POST", "/plans/99999/status"), ("GET", "/courses/99999/edit"), ("POST", "/memberships/99999/status"),
+            ("POST", "/plans/99999/status"), ("GET", "/plans/99999/edit"), ("POST", "/memberships/99999/status"),
             ("GET", "/renewals/99999"), ("POST", "/renewals/99999"), ("GET", "/billing/99999"),
             ("GET", "/payments/new/99999"), ("POST", "/payments/new/99999"), ("GET", "/payments/99999"),
             ("GET", "/payments/99999/receipt"), ("POST", "/attendance/check-in/99999"),
@@ -131,7 +131,7 @@ class TestInvalidInput(Base):
             self.assertLess(r.status_code, 500, url)
 
     def test_empty_and_malformed_forms(self):
-        for url in ["/members/register", "/plans/new", "/courses/add", "/memberships/register",
+        for url in ["/members/register", "/plans/new", "/memberships/register",
                     "/payments/new/1", "/login"]:
             r = self.admin.post(url, data={})
             self.assertLess(r.status_code, 500, url)
@@ -204,7 +204,7 @@ class TestDuplicateRecords(Base):
     def test_race_between_check_and_insert_is_handled(self):
         data = {"first_name": "Dup", "last_name": "Case", "gender": "Male", "date_of_birth": "1999-01-01",
                 "contact_number": "09881110000", "email": "dup.case@example.com", "address": "x",
-                "emergency_contact": "y", "course_id": "1"}
+                "emergency_contact": "y"}
         self.assertEqual(self.admin.post("/members/register", data=data).status_code, 302)
         # pretend the duplicate check missed it: the database constraint must still be handled nicely
         with mock.patch("controllers.members.member_model.email_exists", return_value=False), \
@@ -225,7 +225,7 @@ class TestInvalidPaymentsAndExpired(Base):
     def test_invalid_payment_messages(self):
         r = self.admin.post("/members/register", data={"first_name": "Pay", "last_name": "Err", "gender": "Male",
             "date_of_birth": "1999-01-01", "contact_number": "09882220000", "email": "pay.err@example.com",
-            "address": "x", "emergency_contact": "y", "course_id": "1"})
+            "address": "x", "emergency_contact": "y"})
         mid = int(re.search(r"/members/success/(\d+)", r.headers["Location"]).group(1))
         self.admin.post("/memberships/register", data={"member_id": mid, "plan_id": 1, "start_date": date.today().isoformat()})
         msid = one("SELECT membership_id FROM memberships WHERE member_id=?", mid)[0]
@@ -246,7 +246,7 @@ class TestFailedTransactions(Base):
     def test_payment_is_rolled_back_when_a_step_fails(self):
         r = self.admin.post("/members/register", data={"first_name": "Roll", "last_name": "Back", "gender": "Male",
             "date_of_birth": "1999-01-01", "contact_number": "09883330000", "email": "roll.back@example.com",
-            "address": "x", "emergency_contact": "y", "course_id": "1"})
+            "address": "x", "emergency_contact": "y"})
         mid = int(re.search(r"/members/success/(\d+)", r.headers["Location"]).group(1))
         self.admin.post("/memberships/register", data={"member_id": mid, "plan_id": 1, "start_date": date.today().isoformat()})
         msid = one("SELECT membership_id FROM memberships WHERE member_id=?", mid)[0]

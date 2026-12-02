@@ -138,7 +138,7 @@ class TestPerformance(unittest.TestCase):
 
     def test_main_pages_are_fast(self):
         """Every main page answers in under 2 seconds with the bulk data loaded"""
-        pages = ["/", "/members/", "/members/?q=Bulk1", "/memberships/", "/billing/", "/payments/", "/plans/", "/courses/",
+        pages = ["/", "/members/", "/members/?q=Bulk1", "/memberships/", "/billing/", "/payments/", "/plans/",
                  "/attendance/monitor", "/attendance/history/5", "/expiration/", "/notifications/"]
         for url in pages:
             response, seconds = timed(self.admin, url)
@@ -243,7 +243,7 @@ class TestSecurity(unittest.TestCase):
         """Pages that change data refuse GET requests"""
         admin = login("admin", "admin123")
         for url in ("/logout", "/members/1/status", "/plans/1/status", "/memberships/1/status", "/attendance/check-in/1",
-                    "/courses/1/delete", "/expiration/update", "/notifications/generate"):
+                    "/expiration/update", "/notifications/generate"):
             self.assertEqual(admin.get(url).status_code, 405, url)
 
     def test_cross_site_post_is_blocked(self):
@@ -360,7 +360,7 @@ class TestReliability(unittest.TestCase):
         for url in urls:
             code = admin.get(url).status_code
             self.assertLess(code, 500, f"{url} -> {code}")
-        for url in ("/members/register", "/plans/new", "/memberships/register", "/courses/add"):
+        for url in ("/members/register", "/plans/new", "/memberships/register"):
             self.assertLess(admin.post(url, data={"first_name": "\u0000", "price": "x" * 500}).status_code, 500, url)
 
     def test_data_survives_a_restart(self):
@@ -375,7 +375,7 @@ class TestReliability(unittest.TestCase):
         for i in range(50):
             r = reception.post("/members/register", data={
                 "first_name": "Rep", "last_name": f"Eat{i}", "gender": "Female", "date_of_birth": "1997-02-03",
-                "contact_number": f"0988{i:07d}", "email": f"rep{i}@uat.example", "address": "Somewhere", "emergency_contact": "Mom 0911", "course_id": "1", "status": "active"})
+                "contact_number": f"0988{i:07d}", "email": f"rep{i}@uat.example", "address": "Somewhere", "emergency_contact": "Mom 0911", "status": "active"})
             self.assertEqual(r.status_code, 302, i)
         numbers = [r["member_number"] for r in q("SELECT member_number FROM members WHERE last_name LIKE 'Eat%'")]
         self.assertEqual(len(numbers), 50)
@@ -541,7 +541,7 @@ class TestUsability(unittest.TestCase):
     def pages(self):
         return ["/", "/members/", "/members/register", "/members/1", "/members/1/edit", "/plans/", "/plans/new", "/plans/1", "/plans/compare",
                 "/memberships/register", "/memberships/", "/renewals/", "/attendance/", "/attendance/check-out", "/attendance/history",
-                "/attendance/monitor", "/billing/", "/payments/", "/courses/", "/expiration/", "/notifications/", "/reports/",
+                "/attendance/monitor", "/billing/", "/payments/", "/expiration/", "/notifications/", "/reports/",
                 "/reports/members", "/reports/memberships", "/reports/attendance", "/reports/revenue"]
 
     def test_every_page_opens(self):
@@ -560,7 +560,7 @@ class TestUsability(unittest.TestCase):
 
     def test_form_fields_have_labels(self):
         """Every visible form field on the main forms has a label"""
-        for url in ("/members/register", "/plans/new", "/memberships/register", "/courses/add", "/payments/new/1"):
+        for url in ("/members/register", "/plans/new", "/memberships/register", "/payments/new/1"):
             html = self.admin.get(url).data.decode()
             fields = re.findall(r'<(?:input|select|textarea)\b[^>]*>', html)
             fields = [f for f in fields if not re.search(r'type="(hidden|submit|button)"', f)]

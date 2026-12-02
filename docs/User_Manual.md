@@ -44,7 +44,7 @@ Click **Refresh** to reload the figures. Figures are calculated live from the re
 ## 4. Member Management
 
 **Register a member** (menu **Register Member**)
-1. Fill in the fields marked `*`: first name, last name, gender, date of birth, contact number, email, course. Address and emergency contact are optional.
+1. Fill in the fields marked `*`: first name, last name, gender, date of birth, contact number, email. Address and emergency contact are optional.
 2. Click **Register Member**. The success page shows the new member number.
 3. Contact number and email must not belong to another member.
 
@@ -60,8 +60,6 @@ Click **Refresh** to reload the figures. Figures are calculated live from the re
 | Archived (**Archive**) | no longer in the normal list; **Restore** brings the member back |
 
 A member who still has an active membership cannot be deactivated or archived: cancel the membership first.
-
-**Courses** (menu **Courses**): the list of courses offered in the member form. Add or edit courses here.
 
 ## 5. Membership Plans
 
@@ -168,7 +166,7 @@ For the **Administrator** only (menu **Users**).
 |---|---|
 | Administrator | everything, plus Users, Backup & Recovery |
 | Gym Manager | everything except Users and Backup & Recovery |
-| Receptionist | Members, Memberships, Renewals, Attendance; view Plans and Courses |
+| Receptionist | Members, Memberships, Renewals, Attendance; view Plans |
 | Cashier | Billing and Payments |
 | Trainer | Attendance; view Members |
 | Report Officer | Dashboard and Reports (view only) |

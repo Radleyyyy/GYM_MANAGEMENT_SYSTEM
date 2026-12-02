@@ -77,7 +77,7 @@ class TestCompleteScenario(unittest.TestCase):
         r = self.reception.post("/members/register", data={
             "first_name": "Juan", "last_name": "Endtoend", "gender": "Male", "date_of_birth": "1998-03-14",
             "contact_number": "09191234567", "email": "juan.e2e@example.com", "address": "12 Rizal St, Bayombong",
-            "emergency_contact": "Maria Endtoend 09181234567", "course_id": "1", "status": "active"})
+            "emergency_contact": "Maria Endtoend 09181234567", "status": "active"})
         self.assertEqual(r.status_code, 302, messages(r))
         self.s["member_id"] = int(re.search(r"/members/success/(\d+)", r.headers["Location"]).group(1))
         member = one("SELECT * FROM members WHERE member_id=?", self.s["member_id"])

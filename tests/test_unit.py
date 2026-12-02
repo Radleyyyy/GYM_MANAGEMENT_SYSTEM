@@ -25,7 +25,7 @@ def member_form(**over):
     n = next(_counter)
     form = {"first_name": "Una", "last_name": f"Unit{n}", "gender": "Female", "date_of_birth": "1997-04-12",
             "contact_number": f"0966{n:07d}", "email": f"unit{n}@example.com", "address": "Unit St",
-            "emergency_contact": "Mom 09170000001", "course_id": "1"}
+            "emergency_contact": "Mom 09170000001"}
     form.update(over)
     return form
 
@@ -98,16 +98,15 @@ class TestMemberRegistration(unittest.TestCase):
 
     def test_required_fields(self):
         """Each missing required field is reported"""
-        for field in ("first_name", "last_name", "gender", "date_of_birth", "contact_number", "email", "course_id"):
+        for field in ("first_name", "last_name", "gender", "date_of_birth", "contact_number", "email"):
             errors = member_ctl.validate(member_form(**{field: ""}))
             self.assertTrue(any("required" in e for e in errors), field)
 
     def test_invalid_values(self):
-        """Bad email, phone, gender, course and birth dates are rejected"""
+        """Bad email, phone, gender and birth dates are rejected"""
         cases = [("email", "no-at-sign", "Email format is invalid."),
                  ("contact_number", "abc", "Contact number is invalid."),
                  ("gender", "Robot", "Gender is invalid."),
-                 ("course_id", "9999", "valid course"),
                  ("date_of_birth", "2999-01-01", "must be in the past"),
                  ("date_of_birth", "2000-02-30", "invalid")]
         for field, value, expected in cases:

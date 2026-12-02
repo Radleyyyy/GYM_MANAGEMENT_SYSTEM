@@ -62,7 +62,7 @@ class Base(unittest.TestCase):
         n = next(_n)
         data = {"first_name": "Ivy", "last_name": f"Integ{n}", "gender": "Female", "date_of_birth": "1996-08-08",
                 "contact_number": f"0955{n:07d}", "email": f"integ{n}@example.com", "address": "Test St",
-                "emergency_contact": "Mom 09170000002", "course_id": "1", "status": "active"}
+                "emergency_contact": "Mom 09170000002", "status": "active"}
         data.update(over)
         r = self.reception.post("/members/register", data=data)
         self.assertEqual(r.status_code, 302, messages(r))

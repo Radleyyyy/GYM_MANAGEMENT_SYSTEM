@@ -5,7 +5,7 @@ Built with Python Flask and SQLite for IM101 (Advanced Database Systems), Saint 
 
 ## Modules
 
-Members · Membership Plans · Courses · Memberships · Renewals · Attendance (check-in, check-out, history, monitor) · Billing · Payments and receipts · Expiration monitoring and notifications · Reports (members, memberships, attendance, revenue) · Dashboard · Users and roles · Backup and Recovery · Bug Tracker
+Members · Membership Plans · Memberships · Renewals · Attendance (check-in, check-out, history, monitor) · Billing · Payments and receipts · Expiration monitoring and notifications · Reports (members, memberships, attendance, revenue) · Dashboard · Users and roles · Backup and Recovery · Bug Tracker
 
 ## Run it on your computer (Windows, VS Code)
 

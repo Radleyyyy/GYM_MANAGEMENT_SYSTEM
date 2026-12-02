@@ -254,7 +254,7 @@ class TestB008LocalDates(unittest.TestCase):
         """create_member stores Python's local date (SQLite's own default is the UTC date)"""
         form = {"first_name": "Local", "last_name": "Date", "gender": "Male", "date_of_birth": "1999-01-01",
                 "contact_number": "09175550143", "email": "local.date@bug43.example", "address": "",
-                "emergency_contact": "", "course_id": "1"}
+                "emergency_contact": ""}
         fake = mock.Mock(wraps=date)
         fake.today.return_value = date(2031, 5, 5)
         with mock.patch.object(member_model, "date", fake):

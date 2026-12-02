@@ -4,10 +4,10 @@ Check the computer's own opinion at any time with `python deploy_check.py`. It r
 
 ## 1. Production database
 
-- [ ] `GYM_ENV=production` is set. A new production database holds only the tables, the plans, the courses and the payment methods: **no demo members, memberships, payments or attendance**.
+- [ ] `GYM_ENV=production` is set. A new production database holds only the tables, the plans and the payment methods: **no demo members, memberships, payments or attendance**.
 - [ ] `DATABASE_PATH` points to a folder on a **persistent disk** (for example `/var/data/gym.db`). Without a persistent disk the database is erased every time the server restarts or redeploys.
 - [ ] `python deploy_check.py` says *Integrity check, required tables, no broken links: PASS* and *No leftover demo or test members: PASS*.
-- [ ] Reference data reviewed: Plans (prices and durations are right), Courses, payment methods.
+- [ ] Reference data reviewed: Plans (prices and durations are right), payment methods.
 
 ## 2. Application configuration
 

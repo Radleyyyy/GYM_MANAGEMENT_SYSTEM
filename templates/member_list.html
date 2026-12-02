@@ -24,7 +24,7 @@
 <table class="data-table">
   <thead>
     <tr>
-      <th>Member No.</th><th>Name</th><th>Course</th><th>Contact</th><th>Email</th>
+      <th>Member No.</th><th>Name</th><th>Contact</th><th>Email</th>
       <th>Registered</th><th>Status</th><th>Actions</th>
     </tr>
   </thead>
@@ -33,7 +33,6 @@
     <tr>
       <td>{{ m.member_number }}</td>
       <td>{{ m.first_name }} {{ m.last_name }}</td>
-      <td>{{ m.course_name or '-' }}</td>
       <td>{{ m.contact_number }}</td>
       <td>{{ m.email }}</td>
       <td>{{ m.registration_date }}</td>

@@ -36,11 +36,11 @@ def create_member(f):
         cur = conn.execute(
             """INSERT INTO members
                (member_number, first_name, last_name, gender, date_of_birth,
-                contact_number, email, address, emergency_contact, course_id, registration_date)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+                contact_number, email, address, emergency_contact, registration_date)
+               VALUES (?,?,?,?,?,?,?,?,?,?)""",
             (number, f["first_name"], f["last_name"], f["gender"],
              f["date_of_birth"], f["contact_number"], f["email"],
-             f["address"], f["emergency_contact"], int(f["course_id"]),
+             f["address"], f["emergency_contact"],
              date.today().isoformat()),   # Lab 43 (B008): local date, not SQLite's UTC date('now')
         )
         conn.commit()
@@ -52,17 +52,14 @@ def create_member(f):
 def get_member(member_id):
     conn = get_db()
     row = conn.execute(
-                """SELECT m.*, c.course_name FROM members m
-           LEFT JOIN courses c ON c.course_id = m.course_id
-           WHERE m.member_id = ?""", (member_id,)
+                """SELECT m.* FROM members m WHERE m.member_id = ?""", (member_id,)
     ).fetchone()
     conn.close()
     return row
 
 
 def list_members(search="", status="all"):
-    sql = """SELECT m.*, c.course_name FROM members m
-             LEFT JOIN courses c ON c.course_id = m.course_id WHERE 1=1"""
+    sql = "SELECT m.* FROM members m WHERE 1=1"
     params = []
     if status == "all":
         sql += " AND status != 'archived'"
@@ -88,10 +85,10 @@ def update_member(member_id, f):
         conn.execute(
             """UPDATE members SET first_name=?, last_name=?, gender=?,
                date_of_birth=?, contact_number=?, email=?, address=?,
-                              emergency_contact=?, course_id=? WHERE member_id=?""",
+                              emergency_contact=? WHERE member_id=?""",
             (f["first_name"], f["last_name"], f["gender"], f["date_of_birth"],
              f["contact_number"], f["email"], f["address"],
-             f["emergency_contact"], int(f["course_id"]), member_id),
+             f["emergency_contact"], member_id),
         )
         conn.commit()
     finally:

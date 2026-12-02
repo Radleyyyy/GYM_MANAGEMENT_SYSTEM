@@ -154,7 +154,7 @@ class Smoke:
         r = self.c.request("POST", "/members/register", {
             "first_name": "Smoke", "last_name": f"Test{self.tag}", "gender": "Male", "date_of_birth": "1999-01-01",
             "contact_number": contact, "email": email, "address": "Smoke Test Street", "emergency_contact": "Smoke Contact 09990000000",
-            "course_id": "1", "status": "active"})
+            "status": "active"})
         m = re.search(r"/members/success/(\d+)", r.location or "")
         if m:
             self.ids["member"] = int(m.group(1))

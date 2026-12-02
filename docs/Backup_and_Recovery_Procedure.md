@@ -15,7 +15,7 @@
 - The copy uses SQLite's own backup function, so it is consistent even while the system is running (no half-written data).
 - Each backup is checked before it is kept: the file must pass SQLite's integrity check, contain the gym tables and have no broken links between records. A bad copy is deleted, never kept.
 - File names: `gym_backup_YYYYMMDD_HHMMSS.db` (made by you) and `gym_prerestore_YYYYMMDD_HHMMSS.db` (made automatically just before every restore).
-- The backup holds the whole database: members, memberships, payments, attendance, expiration records, notifications, plans, courses, user accounts and the bug tracker.
+- The backup holds the whole database: members, memberships, payments, attendance, expiration records, notifications, plans, user accounts and the bug tracker.
 
 ## 2. Procedure
 

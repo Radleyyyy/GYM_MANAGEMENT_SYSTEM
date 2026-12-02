@@ -9,7 +9,7 @@ DEMO_MARKER = "-- ===== DEMO DATA"
 
 def init_db():
     """Creates the tables. Development: also demo members and the admin/admin123 login.
-    Production (GYM_ENV=production): tables, plans, courses and payment methods only, and the first
+    Production (GYM_ENV=production): tables, plans and payment methods only, and the first
     administrator gets the password from the ADMIN_PASSWORD environment variable."""
     import config
     conn = sqlite3.connect(DATABASE)

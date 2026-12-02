@@ -5,7 +5,7 @@ ROLE_ACCESS maps each role to the modules (blueprints) it may open.
 """
 from flask import url_for
 
-ALL_MODULES = ("main", "members", "plans", "courses", "memberships", "renewals",
+ALL_MODULES = ("main", "members", "plans", "memberships", "renewals",
                "attendance", "billing", "payments", "expiration",
                "notifications", "reports", "bugs")
 
@@ -15,7 +15,7 @@ ROLE_ACCESS = {
     "Gym Manager": {m: "full" for m in ALL_MODULES},
     "Receptionist": {
         "members": "full", "memberships": "full", "renewals": "full",
-        "attendance": "full", "plans": "read", "courses": "read",
+        "attendance": "full", "plans": "read",
     },
     "Cashier": {"billing": "full", "payments": "full"},
     "Trainer": {"members": "read", "attendance": "full"},
@@ -32,7 +32,7 @@ ROLE_HOME = {
 # Form pages that only change data: read-only roles may not open them either
 WRITE_PAGES = {
     "members.register", "members.edit", "plans.register", "plans.edit",
-    "courses.add", "courses.edit", "memberships.register",
+    "memberships.register",
 }
 
 
