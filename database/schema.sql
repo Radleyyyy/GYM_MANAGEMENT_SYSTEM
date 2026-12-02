@@ -138,6 +138,7 @@ INSERT INTO membership_plans (plan_code, plan_name, duration_months, price, desc
 ('SEM','Semi-Annual',6,5000,'6-month access','Gym floor + 3 free sessions'),
 ('ANN','Annual',12,9000,'12-month access','Gym floor + 6 free sessions + locker');
 
+-- ===== DEMO DATA (members, memberships, payments, attendance: not loaded when GYM_ENV=production) =====
 INSERT INTO members (member_number, first_name, last_name, gender, date_of_birth, contact_number, email, address, emergency_contact) VALUES
 ('GYM-0001','Juan','Dela Cruz','Male','2000-05-14','09171234567','juan@example.com','Bayombong, Nueva Vizcaya','Maria Dela Cruz 09181234567'),
 ('GYM-0002','Maria','Santos','Female','1998-11-02','09172345678','maria@example.com','Solano, Nueva Vizcaya','Jose Santos 09182345678'),

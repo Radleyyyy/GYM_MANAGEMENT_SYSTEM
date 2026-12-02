@@ -11,7 +11,7 @@ ALL_MODULES = ("main", "members", "plans", "courses", "memberships", "renewals",
 
 ROLE_ACCESS = {
     # Lab 44: only the Administrator may back up, download and restore the database
-    "Administrator": {**{m: "full" for m in ALL_MODULES}, "backup": "full"},
+    "Administrator": {**{m: "full" for m in ALL_MODULES}, "backup": "full", "users": "full"},
     "Gym Manager": {m: "full" for m in ALL_MODULES},
     "Receptionist": {
         "members": "full", "memberships": "full", "renewals": "full",

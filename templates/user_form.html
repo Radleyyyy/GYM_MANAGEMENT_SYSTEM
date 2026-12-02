@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit User' if editing else 'Add User' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Edit ' ~ user.username if editing else 'Add User' }}</h1>
+<form method="post" class="form-card" autocomplete="off">
+  <div class="grid">
+    {% if not editing %}
+    <label>Username *
+      <input type="text" name="username" value="{{ form.username }}" required maxlength="30" autocomplete="off">
+    </label>
+    {% endif %}
+    <label>Full name *
+      <input type="text" name="full_name" value="{{ form.full_name }}" required maxlength="80">
+    </label>
+    <label>Role *
+      <select name="role" required>
+        {% for r in roles %}<option value="{{ r }}" {% if form.role == r %}selected{% endif %}>{{ r }}</option>{% endfor %}
+      </select>
+    </label>
+    {% if editing %}
+    <label>Status
+      <select name="status">
+        <option value="active" {% if form.status == 'active' %}selected{% endif %}>Active</option>
+        <option value="inactive" {% if form.status == 'inactive' %}selected{% endif %}>Inactive (cannot log in)</option>
+      </select>
+    </label>
+    {% else %}
+    <label>Password * <span class="muted">(8+ characters, letters and numbers)</span>
+      <input type="password" name="password" required autocomplete="new-password">
+    </label>
+    <label>Confirm password *
+      <input type="password" name="confirm" required autocomplete="new-password">
+    </label>
+    {% endif %}
+  </div>
+  <div class="actions">
+    <button type="submit" class="btn">{{ 'Save Changes' if editing else 'Create User' }}</button>
+    <a href="{{ url_for('users.list_users') }}" class="btn btn-light">Cancel</a>
+  </div>
+</form>
+{% endblock %}

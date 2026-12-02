@@ -15,12 +15,18 @@ from controllers.bugs import bugs_bp
 from controllers.backup import backup_bp
 from controllers.reports import reports_bp
 from controllers.auth import auth_bp, load_user_and_protect, inject_permissions, forbidden
+from controllers.users import users_bp
 from controllers.errors import register_error_handlers
 
 
 import os
 from init_db import init_db
 
+# Lab 45: production mode refuses to start with unsafe settings
+if config.PRODUCTION and config.production_problems():
+    raise RuntimeError("Cannot start in production mode: " + " ".join(config.production_problems()))
+
+os.makedirs(os.path.dirname(config.DATABASE), exist_ok=True)
 if not os.path.exists(config.DATABASE):
     init_db().close()
 
@@ -29,7 +35,8 @@ app.config.from_object(config)
 
 from models import user_model
 user_model.ensure_default_admin()
-user_model.ensure_demo_users()
+if not config.PRODUCTION:
+    user_model.ensure_demo_users()      # the demo accounts (password123) exist only in development
 
 # Lab 43: the bug tracker table is created (and the known bugs added) on every start
 from models import bug_model
@@ -108,6 +115,7 @@ app.register_blueprint(notifications_bp)
 app.register_blueprint(reports_bp)
 app.register_blueprint(bugs_bp)
 app.register_blueprint(backup_bp)
+app.register_blueprint(users_bp)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=not config.PRODUCTION)

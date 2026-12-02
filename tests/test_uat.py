@@ -202,7 +202,7 @@ class TestSecurity(unittest.TestCase):
         client = app.test_client()
         checked = 0
         for rule in app.url_map.iter_rules():
-            if rule.endpoint in ("static", "auth.login"):
+            if rule.endpoint in ("static", "auth.login", "auth.health"):      # /health is public on purpose (Lab 45)
                 continue
             url = re.sub(r"<[^>]+>", "1", rule.rule)
             for method in sorted(rule.methods & {"GET", "POST"}):

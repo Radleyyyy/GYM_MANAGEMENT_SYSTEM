@@ -4,15 +4,30 @@ from werkzeug.security import generate_password_hash
 from config import DATABASE, BASE_DIR
 
 
+DEMO_MARKER = "-- ===== DEMO DATA"
+
+
 def init_db():
+    """Creates the tables. Development: also demo members and the admin/admin123 login.
+    Production (GYM_ENV=production): tables, plans, courses and payment methods only, and the first
+    administrator gets the password from the ADMIN_PASSWORD environment variable."""
+    import config
     conn = sqlite3.connect(DATABASE)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     with open(os.path.join(BASE_DIR, "database", "schema.sql"), encoding="utf-8") as f:
-        conn.executescript(f.read())
+        script = f.read()
+    if config.PRODUCTION:
+        script = script.split(DEMO_MARKER)[0]
+    conn.executescript(script)
+    if config.PRODUCTION:
+        from models.user_model import first_admin_password
+        password = first_admin_password()
+    else:
+        password = "admin123"
     conn.execute(
         "INSERT INTO users (username, password_hash, full_name, role) VALUES (?,?,?,?)",
-        ("admin", generate_password_hash("admin123"), "System Administrator", "Administrator"),
+        ("admin", generate_password_hash(password), "System Administrator", "Administrator"),
     )
     conn.commit()
     return conn

@@ -7,6 +7,7 @@ Run from the project folder:
     python -m tests.report uat           ->  test_reports/UAT_Automated_Evidence_Report.md (Lab 42)
     python -m tests.report bugs          ->  test_reports/Bug_Fix_Retest_Report.md        (Lab 43)
     python -m tests.report backup        ->  test_reports/Backup_Recovery_Test_Report.md  (Lab 44)
+    python -m tests.report deploy        ->  test_reports/Deployment_Test_Report.md       (Lab 45)
 """
 import importlib
 import inspect
@@ -35,6 +36,8 @@ SUITES = {
              "Every bug fixed in Lab 43 is retested, and the Bug Tracker pages are checked."),
     "backup": ("Backup and Recovery Test Report", "tests.test_backup", "Backup_Recovery_Test_Report.md",
                "Backup, simulated data loss, restore and verification (Lab 44), including the 12-step recovery drill."),
+    "deploy": ("Deployment Test Report", "tests.test_deploy", "Deployment_Test_Report.md",
+               "User management, production mode, health check, the deployment test and the Lab 45 documents."),
 }
 
 
